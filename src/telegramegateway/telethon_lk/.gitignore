@@ -1,0 +1,99 @@
+
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================================
+# UV
+# ==========================================
+.uv/
+
+# Keep uv.lock tracked for reproducible installs
+
+# ==========================================
+# Environment Variables / Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# Credentials and authentication sessions
+*.session
+*.session-journal
+*.pem
+*.key
+
+# ==========================================
+# Runtime Files / User Data
+# ==========================================
+
+# Generated Telegram uploads
+/uploads/
+/src/telegramegateway/uploads/
+
+# Downloaded Telegram media
+/src/telegramegateway/telethon_lk/downloads/
+
+# ==========================================
+# Python Packaging
+# ==========================================
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+
+# ==========================================
+# IDEs / Editors
+# ==========================================
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ==========================================
+# Logs
+# ==========================================
+*.log
+logs/
+
+# ==========================================
+# OS
+# ==========================================
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# Testing / Coverage
+# ==========================================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ==========================================
+# Jupyter
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# Temporary Files
+# ==========================================
+*.tmp
+*.bak
+*.temp
+

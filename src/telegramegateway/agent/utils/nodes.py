@@ -2,9 +2,9 @@ from typing import List
 from langgraph.types import Send  # or `from langgraph.constants import Send` on older versions
 from langgraph.graph import END
 
-from agent.utils.state import AgentState, SubTask
-from agent.utils.models.llm import model
-from agent.utils.prompts import supervisor_agent_prompt
+from telegramegateway.agent.utils.state import AgentState, SubTask
+from telegramegateway.agent.utils.models.llm import model
+from telegramegateway.agent.utils.prompts import supervisor_agent_prompt
 from pydantic import BaseModel
 
 
@@ -16,17 +16,20 @@ class RouterDecision(BaseModel):
 
 router_model = supervisor_agent_prompt | model.with_structured_output(RouterDecision)
 
-
 def supervisor_router(state: AgentState):
-    """
-    Runs the planning LLM ONCE per request. On subsequent visits
-    (after a research agent returns), the plan already exists —
-    we don't want to re-plan, just re-evaluate what's left.
-    """
     if state.get("plan"):
-        return {}  # no-op, routing handled in route_supervisor
+        return {}
 
-    decision = router_model.invoke({"messages": state["messages"]})
+    decision = router_model.invoke({
+        "messages": state["messages"]
+    })
+
+    agents = [task["agent"] for task in decision.plan]
+
+    if len(agents) != len(set(agents)):
+        raise ValueError(
+            f"Supervisor generated duplicate agents: {agents}"
+        )
 
     return {
         "plan": [
@@ -39,7 +42,6 @@ def supervisor_router(state: AgentState):
         "parallel": decision.parallel,
         "reasoning": decision.reasoning,
     }
-
 
 def route_supervisor(state: AgentState):
 
@@ -84,7 +86,11 @@ def route_supervisor(state: AgentState):
                 task["agent"],
                 {
                     "messages": state["messages"],
-                    "supervisor_instruction": task["instruction"],
+                    (
+                        "robin_instruction"
+                        if task["agent"] == "robin"
+                        else "nami_instruction"
+                    ): task["instruction"],
                 }
             )
             for task in research

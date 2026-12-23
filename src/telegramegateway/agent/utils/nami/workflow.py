@@ -1,7 +1,7 @@
 from langgraph.graph import StateGraph, START, END
 
-from agent.utils.state import AgentState
-from agent.utils.nami.nodes import (
+from telegramegateway.agent.utils.state import AgentState
+from telegramegateway.agent.utils.nami.nodes import (
     call_model,
     tool_node,
     should_continue

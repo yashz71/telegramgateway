@@ -1,10 +1,10 @@
 from langgraph.graph import END
-from agent.utils.state import AgentState
-from agent.utils.models.llm import model
-from agent.utils.nami.prompt import nami_agent_prompt
+from telegramegateway.agent.utils.state import AgentState
+from telegramegateway.agent.utils.models.llm import model
+from telegramegateway.agent.utils.nami.prompt import nami_agent_prompt
 from langgraph.prebuilt import ToolNode
 from langchain_core.messages import AIMessage
-from agent.utils.nami.tools import search_tool
+from telegramegateway.agent.utils.nami.tools import search_tool
 tools = [search_tool]
 tool_node = ToolNode(tools)
 model_with_tools = model.bind_tools(tools)
@@ -16,7 +16,7 @@ def call_model(state: AgentState):
 
     response = agent_chain.invoke({
         "messages": state["messages"],
-        "instruction": state.get("supervisor_instruction"),  # <-- the sub-query, not raw user msg
+        "instruction": state.get("nami_instruction"),  # <-- the sub-query, not raw user msg
         "summary": state.get("summary", "No previous summary available."),
     })
 

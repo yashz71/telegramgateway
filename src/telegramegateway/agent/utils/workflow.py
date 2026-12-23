@@ -1,8 +1,8 @@
 
 from langgraph.graph import StateGraph, END, START
 
-from agent.utils.nodes import supervisor_router, route_supervisor
-from agent.utils.state import AgentState
+from telegramegateway.agent.utils.nodes import supervisor_router, route_supervisor
+from telegramegateway.agent.utils.state import AgentState
 
 
 def build_workflow(robin, nami):

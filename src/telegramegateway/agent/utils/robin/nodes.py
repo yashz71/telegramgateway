@@ -34,7 +34,7 @@ def call_model(state: AgentState):
 
     response = agent_chain.invoke({
         "messages": state["messages"],
-        "instruction": state.get("supervisor_instruction"),
+        "instruction": state.get("robin_instruction"),
         "summary": state.get("summary", "No previous summary available."),
     })
 
@@ -86,8 +86,17 @@ def prepare_tools(state: AgentState):
         update={"tool_calls": updated_tool_calls}
     )
 
-    print("PREPARED TOOL CALLS:", updated_message.tool_calls)
-
+    print(
+        "Prepared Robin tool calls:",
+        [
+            {
+                "name": call["name"],
+                "has_image": bool(call["args"].get("image_url")),
+                "modalities": call["args"].get("modalities"),
+            }
+            for call in updated_message.tool_calls
+        ],
+    )
     return {"messages": [updated_message]}
 
 

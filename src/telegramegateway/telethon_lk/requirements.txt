@@ -1,0 +1,13 @@
+# Telegram user account + accelerated MTProto crypto
+telethon>=1.36,<2
+cryptg
+python-dotenv
+
+# Private Telegram P2P VoIP media transport
+ntgcalls==2.1.0
+
+# LiveKit media SDK + server API (agent dispatch)
+livekit>=1.0
+livekit-api>=1.0
+numpy
+scipy
