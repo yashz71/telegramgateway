@@ -16,7 +16,8 @@ class AgentState(TypedDict):
     plan: List[SubTask] | None
     parallel: bool
     reasoning: str | None
-
+    security_blocked: bool
+    security_reason: str
     # Independent instructions for each agent
     robin_instruction: str | None
     nami_instruction: str | None
